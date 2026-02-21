@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diabetes Multivariate Regression Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="header-eyebrow">Data Analysis Activity · Multivariate Regression</div>
+      <h1>Diabetes Multivariate Regression Analyzer</h1>
+      <p class="subtitle">
+        Upload your CSV/TXT dataset — the model builds automatically with full step-by-step computation tables. Then enter patient data to get a prediction.
+      </p>
+    </header>
+
+    <!-- STEP PROGRESS BAR -->
+    <div class="steps-bar">
+      <div class="step-item active" id="step1">
+        <div class="step-num">1</div><span>Upload CSV</span>
+      </div>
+      <div class="step-item" id="step2">
+        <div class="step-num">2</div><span>Build Model</span>
+      </div>
+      <div class="step-item" id="step3">
+        <div class="step-num">3</div><span>Predict</span>
+      </div>
+    </div>
+
+    <!-- UPLOAD CARD -->
+    <div class="card">
+      <div class="card-title">Load Diabetes Training Data</div>
+      <div class="card-desc">
+        Upload a CSV file with these columns: Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction, Age, and Outcome.
+      </div>
+
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept=".csv">
+        <div class="drop-icon">📁</div>
+        <div class="drop-title">Click or Drop CSV File</div>
+        <div class="drop-sub">Accepts .csv with diabetes feature columns</div>
+      </div>
+
+      <div class="file-badge" id="fileBadge">
+        <span>✓ File Loaded: <strong id="fileName">—</strong></span>
+        <span id="rowCount">—</span>
+      </div>
+    </div>
+
+    <!-- COMPUTATIONS (hidden initially) -->
+    <div id="computationArea">
+      <!-- Data Preview -->
+      <div class="card">
+        <div class="card-title">Data Preview</div>
+        <div class="card-desc" id="dataPreviewDesc">First rows of your dataset</div>
+        <div class="table-wrap" id="dataPreviewTable"></div>
+      </div>
+
+      <!-- Per-Variable Computations -->
+      <div id="varBlocks"></div>
+      <div class="divider"></div>
+
+      <!-- Overall Intercept -->
+      <div class="card">
+        <div class="card-title">Overall Intercept (b) — Average of All b₁ … b₈</div>
+        <div class="card-desc">b = (b₁ + b₂ + … + b₈) ÷ 8</div>
+        <div class="table-wrap" id="overallInterceptTable"></div>
+      </div>
+
+      <!-- Summary Grid -->
+      <div class="summary-grid" id="summaryGrid"></div>
+      <div class="divider"></div>
+
+      <!-- Final Model -->
+      <div class="model-box" id="modelBox"></div>
+    </div>
+
+    <!-- PREDICTION SECTION -->
+    <div id="predSection">
+      <div class="card">
+        <div class="card-title">Patient Feature Input</div>
+        <div class="card-desc">
+          Enter values for all 8 patient features. The model will compute a raw predicted outcome score and classify the patient accordingly.
+        </div>
+
+        <div class="input-grid">
+          <div class="input-field">
+            <label>Pregnancies</label>
+            <input type="number" step="any" id="i1" placeholder="e.g. 6">
+          </div>
+          <div class="input-field">
+            <label>Glucose</label>
+            <input type="number" step="any" id="i2" placeholder="e.g. 148">
+          </div>
+          <div class="input-field">
+            <label>BloodPressure</label>
+            <input type="number" step="any" id="i3" placeholder="e.g. 72">
+          </div>
+          <div class="input-field">
+            <label>SkinThickness</label>
+            <input type="number" step="any" id="i4" placeholder="e.g. 35">
+          </div>
+          <div class="input-field">
+            <label>Insulin</label>
+            <input type="number" step="any" id="i5" placeholder="e.g. 0">
+          </div>
+          <div class="input-field">
+            <label>BMI</label>
+            <input type="number" step="any" id="i6" placeholder="e.g. 33.6">
+          </div>
+          <div class="input-field">
+            <label>DiabetesPedigreeFunction</label>
+            <input type="number" step="any" id="i7" placeholder="e.g. 0.627">
+          </div>
+          <div class="input-field">
+            <label>Age</label>
+            <input type="number" step="any" id="i8" placeholder="e.g. 50">
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button class="btn btn-primary" onclick="predict()">🎯 Predict Outcome</button>
+          <button class="btn btn-secondary" onclick="clearPred()">Clear</button>
+        </div>
+      </div>
+
+      <!-- PREDICTION RESULT -->
+      <div id="predResult">
+        <div class="card">
+          <div class="card-title">Prediction Computation</div>
+          <div class="card-desc">Substitution & final score calculation</div>
+          <div class="table-wrap" id="predSubTable"></div>
+
+          <div class="calc-steps">
+            <div class="calc-label">Step-by-step calculation:</div>
+            <pre id="predStepStr"></pre>
+          </div>
+
+          <div id="predResultCard"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
